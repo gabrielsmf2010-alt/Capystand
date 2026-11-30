@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAPYSTAND | Painel Dev</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/Capystand.css">
+
+  <script src="../JS/utils.js" defer></script>
+  <script src="../JS/cadastro-dev.js" defer></script>
+</head>
+<body id="pagina-CADASTRO-DEV">
+
+  <header class="topo-capystand">
+    <div class="area-topo">
+      <a href="LOJA.HTML" class="marca-capystand">CAPYSTAND</a>
+
+      <nav class="navegacao-principal">
+        <a href="LOJA.HTML">Loja</a>
+        <a href="CADASTRO-DEV.HTML" class="ativo">Painel Dev</a>
+        <a href="#" id="btn-sair-dev">Sair (moises)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="corpo-painel-dev">
+    <div class="cabecalho-pagina">
+      <h2>Gerenciador de Jogos — Capystand Dev</h2>
+      <p>Crie, edite, consulte ou remova títulos diretamente no catálogo da loja.</p>
+    </div>
+
+    <div class="grade-painel-dev">
+      <section class="coluna-form-dev">
+        <h3 id="titulo-formulario-dev">Cadastrar Novo Título</h3>
+
+        <form id="form-cadastro-jogo" class="form-capystand">
+          <div class="grupo-campo">
+            <label for="cad-nome">Nome do jogo</label>
+            <input type="text" id="cad-nome" required>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="cad-empresa">Empresa desenvolvedora</label>
+            <input type="text" id="cad-empresa" required>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="cad-categoria">Categoria principal</label>
+            <select id="cad-categoria" required>
+              <option value="">Selecione uma categoria...</option>
+              <option value="AÇÃO">Ação</option>
+              <option value="AVENTURA">Aventura</option>
+              <option value="RPG">RPG</option>
+              <option value="FPS">FPS</option>
+              <option value="TERROR">Terror</option>
+              <option value="ROGUELIKE">Roguelike</option>
+              <option value="ESPORTES">Esportes</option>
+              <option value="ESTRATÉGIA">Estratégia</option>
+              <option value="CORRIDA">Corrida</option>
+              <option value="SANDBOX">Sandbox</option>
+            </select>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="cad-preco">Preço na loja (R$)</label>
+            <input type="number" id="cad-preco" step="0.01" min="0" required>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="cad-desconto">Desconto (%)</label>
+            <input type="number" id="cad-desconto" min="0" max="95" value="0">
+          </div>
+
+          <div class="grupo-campo">
+            <label for="cad-imagem">Imagem de capa do jogo</label>
+            <input type="file" id="cad-imagem" accept="image/*" required>
+          </div>
+
+          <div class="area-preview-capa">
+            <p id="texto-preview-vazio">A pré-visualização da capa aparecerá aqui</p>
+            <img id="img-preview-jogo" src="" alt="Prévia da capa" hidden>
+          </div>
+
+          <p id="mensagem-sucesso-cadastro" class="aviso-sucesso" hidden></p>
+
+          <div class="botoes-compra">
+            <button type="submit" id="btn-publicar-jogo" class="botao-comprar">Publicar Jogo na Loja</button>
+            <button type="button" id="btn-cancelar-edicao" class="botao-carrinho" hidden>Cancelar Edição</button>
+            <button type="reset" class="btn-link-remover">Limpar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="coluna-lista-dev">
+        <h3>Jogos no Catálogo (<span id="total-jogos-cadastrados">0</span>)</h3>
+        <div id="lista-jogos-cadastrados" class="lista-dev"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape-capystand">
+    <p>© 2026 CAPYSTAND. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
+

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAPYSTAND | Login Área Dev</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+ <link rel="stylesheet" href="../CSS/Capystand.css">
+
+  <script src="../JS/utils.js" defer></script>
+  <script src="../JS/login-dev.js" defer></script>
+</head>
+<body id="pagina-login-dev">
+
+  <header class="topo-capystand">
+    <div class="area-topo">
+      <a href="LOJA.HTML" class="marca-capystand">CAPYSTAND</a>
+
+      <nav class="navegacao-principal">
+        <a href="Início.HTML">Início</a>
+        <a href="LOJA.HTML">Loja</a>
+        <a href="BIBLIOTECA.HTML">Biblioteca</a>
+        <a href="CARRINHO.HTML">Carrinho (<span id="quantidade-carrinho">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="corpo-login-dev">
+    <section class="box-login-dev">
+      <h2>Iniciar Sessão — Dev</h2>
+      <p>Acesse o portal de desenvolvedores para publicar e gerenciar jogos na Capystand.</p>
+
+      <form id="form-login-dev" class="form-capystand">
+        <div class="grupo-campo">
+          <label for="dev-usuario">Nome de usuário</label>
+          <input type="text" id="dev-usuario" required>
+        </div>
+
+        <div class="grupo-campo">
+          <label for="dev-senha">Senha</label>
+          <div class="campo-senha">
+            <input type="password" id="dev-senha" required>
+            <button type="button" id="btn-alternar-senha">Mostrar</button>
+          </div>
+        </div>
+
+        <p id="mensagem-erro-login" class="aviso-erro" hidden></p>
+
+        <div class="acoes-resumo">
+          <button type="submit" class="botao-comprar">Iniciar sessão</button>
+          <a href="LOJA.HTML" class="botao-carrinho">Voltar para a Loja</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape-capystand">
+    <p>© 2026 CAPYSTAND. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
+
+

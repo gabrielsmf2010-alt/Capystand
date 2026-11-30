@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAPYSTAND | Loja</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/Capystand.css">
+  <script src="../JS/utils.js" defer></script>
+  <script src="../JS/loja.js" defer></script>
+</head>
+<body id="pagina-loja">
+
+  <header class="topo-capystand">
+    <div class="area-topo">
+      <a href="LOJA.HTML" class="marca-capystand">CAPYSTAND</a>
+
+      <div class="barra-busca-capystand">
+        <input type="search" id="pesquisa-jogos" placeholder="Pesquisar jogos...">
+      </div>
+
+      <nav class="navegacao-principal">
+        <a href="Início.HTML">Início</a>
+        <a href="LOJA.HTML" class="ativo">Loja</a>
+        <a href="BIBLIOTECA.HTML">Biblioteca</a>
+        <a href="CARRINHO.HTML">Carrinho (<span id="quantidade-carrinho">0</span>)</a>
+        <a href="LOGIN-DEV.HTML">Área Dev</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="corpo-loja">
+    
+    <section class="destaque-capystand">
+      <button type="button" id="hero-prev" class="hero-seta">❮</button>
+
+      <div class="hero-box">
+        <a id="hero-link-capa" href="JOGO.HTML?id=1" class="hero-capa-wrap">
+          <img id="hero-capa" src="../img/god-of-war.jpg" alt="Jogo em destaque">
+        </a>
+
+        <div class="hero-info">
+          <div>
+            <span class="tag-promo">DESTAQUE E PROMOÇÃO</span>
+            <h2 id="hero-titulo">God of War</h2>
+            <p id="hero-empresa" class="hero-sub">Santa Monica Studio</p>
+          </div>
+
+          <div id="hero-prints" class="hero-prints-grid"></div>
+
+          <div class="hero-rodape">
+            <div class="hero-precos">
+              <span id="hero-badge" class="desconto-badge">-30%</span>
+              <div>
+                <small id="hero-preco-antigo" class="preco-riscado">R$ 199,90</small>
+                <strong id="hero-preco-novo" class="preco-final">R$ 139,90</strong>
+              </div>
+            </div>
+            <button type="button" id="hero-btn-comprar" class="botao-comprar">Comprar</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="hero-next" class="hero-seta">❯</button>
+    </section>
+
+    <section class="painel-filtros">
+      <select id="filtro-categoria" class="seletor-genero">
+        <option value="todos">Todas as categorias</option>
+        <option value="AÇÃO">Ação</option>
+        <option value="AVENTURA">Aventura</option>
+        <option value="RPG">RPG</option>
+        <option value="FPS">FPS</option>
+        <option value="TERROR">Terror</option>
+        <option value="ROGUELIKE">Roguelike</option>
+        <option value="ESPORTES">Esportes</option>
+        <option value="ESTRATÉGIA">Estratégia</option>
+        <option value="CORRIDA">Corrida</option>
+        <option value="SANDBOX">Sandbox</option>
+      </select>
+    </section>
+
+    <section class="secao-vitrine">
+      <h2>Todos os jogos</h2>
+      <p id="aviso-sem-jogos" hidden>Nenhum jogo encontrado com esse filtro.</p>
+      <div id="catalogo-jogos" class="grade-jogos"></div>
+    </section>
+  </main>
+  
+  <footer class="rodape-capystand">
+    <p>© 2026 CAPYSTAND. Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
