@@ -1,0 +1,886 @@
+:root {
+  --vermelho: #b9353e;
+  --vermelho-escuro: #6e1e22;
+  --creme: #f6e9dd;
+  --creme-escuro: #f1d2c6;
+  --preto: #000;
+  --fonte-titulo: "Barlow Condensed", sans-serif;
+  --fonte-texto: "Rubik", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--creme);
+  color: var(--preto);
+  font-family: var(--fonte-texto);
+  line-height: 1.5;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; }
+button { cursor: pointer; }
+[hidden] {display: none !important;}
+
+
+
+.corpo-loja,
+.corpo-detalhe-jogo,
+.corpo-carrinho,
+.corpo-biblioteca,
+.corpo-painel-dev,
+.area-topo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 25px 20px 60px;
+}
+
+.grade-jogos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+
+.grade-carrinho {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 25px;
+}
+
+.painel-principal-jogo {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.grade-painel-dev {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 28px;
+}
+
+.corpo-login-dev {
+  max-width: 450px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+
+
+.botao-comprar {
+  background: var(--vermelho);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  font-weight: bold;
+  font-size: 13px;
+  text-transform: uppercase;
+  display: inline-block;
+  text-align: center;
+}
+
+.botao-comprar:hover { background: var(--vermelho-escuro); }
+
+.botao-carrinho {
+  background: none;
+  border: 1px solid var(--preto);
+  padding: 9px 16px;
+  font-size: 13px;
+  text-transform: uppercase;
+  display: inline-block;
+  text-align: center;
+}
+
+.botao-carrinho:hover { background: var(--creme-escuro); }
+
+.btn-link-remover {
+  background: none;
+  border: none;
+  text-decoration: underline;
+  font-size: 13px;
+  color: #555;
+}
+
+.dev-actions button,
+.acoes-item-dev button {
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: var(--creme);
+  color: var(--preto);
+  transition: 0.2s;
+}
+
+/*estilizaçao especifica que não depende de js*/
+.dev-actions button:first-child:hover,
+.acoes-item-dev button:first-child:hover {
+  background: var(--creme-escuro);
+  border-color: var(--preto);
+}
+
+.dev-actions button:last-child:hover,
+.acoes-item-dev button:last-child:hover {
+  background: var(--vermelho);
+  border-color: var(--vermelho);
+  color: #fff;
+}
+
+
+.controles-proximo-anterior {
+  display: flex;
+  gap: 8px;
+}
+
+.controles-proximo-anterior button {
+  background: var(--creme-escuro);
+  border: 1px solid var(--preto);
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+
+.topo-capystand {
+  background: var(--vermelho-escuro);
+  color: var(--creme);
+  border-bottom: 2px solid var(--creme-escuro);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  padding: 15px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.area-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 0
+}
+
+.marca-capystand {
+  font-family: var(--fonte-titulo);
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: var(--creme);
+}
+
+.navegacao-principal {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.navegacao-principal a {
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.navegacao-principal a:hover,
+.navegacao-principal a.ativo {
+  color: #fff;
+}
+
+.rodape-capystand {
+  background: var(--vermelho-escuro);
+  color: var(--creme);
+  padding: 22px 20px;
+  text-align: center;
+  font-size: 13px;
+}
+
+
+
+
+.barra-busca-capystand input,
+.seletor-genero,
+.box-nova-avaliacao input,
+.box-nova-avaliacao select,
+.box-nova-avaliacao textarea,
+.grupo-campo input,
+.grupo-campo select {
+  padding: 8px 10px;
+  border: 1px solid var(--preto);
+  background: #fff;
+}
+
+.barra-busca-capystand input {
+  background-color: var(--creme);
+  color: black;
+  min-width: 260px;
+  font-size: 14px;
+}
+
+.grupo-campo input,
+.grupo-campo select { width: 100%; }
+
+.form-capystand { margin-top: 18px; }
+.grupo-campo { margin-bottom: 14px; }
+
+.grupo-campo label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.campo-senha {
+  display: flex;
+  gap: 8px;
+}
+
+.campo-senha button {
+  padding: 0 14px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: var(--creme);
+  color: var(--preto);
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: 0.15s;
+}
+
+.campo-senha button:hover {
+  background: var(--vermelho);
+  color: white
+}
+
+.box-nova-avaliacao {
+  background: var(--creme-escuro);
+  border: 1px solid var(--preto);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+  max-width: 600px;
+}
+
+.box-nova-avaliacao textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.painel-filtros {
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.seletor-genero {
+  appearance: none;
+  background-color: var(--creme-escuro);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  color: var(--preto);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.seletor-genero:hover {
+  border-color: var(--vermelho);
+  background-color: #ebd0c3;
+}
+
+.seletor-genero:focus {
+  outline: none;
+  border-color: var(--vermelho);
+}
+
+
+
+.destaque-capystand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 30px;
+}
+
+.hero-seta {
+  width: 44px;
+  height: 108px;
+  border: none;
+  background: transparent;
+  color: black;
+  font-size: 32px;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+  outline: none;
+}
+
+.promo-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+.hero-seta:hover { background: rgba(0,0,0,0.08); }
+
+.hero-box {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  flex: 1;
+  background: var(--creme-escuro);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.hero-capa-wrap {
+  display: block;
+  height: 100%;
+}
+
+.hero-capa-wrap img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+}
+
+
+
+.hero-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tag-promo {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--vermelho);
+  letter-spacing: 0.5px;
+}
+
+.hero-info h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 32px;
+  line-height: 1.1;
+  margin-top: 4px;
+}
+
+.hero-sub {
+  font-size: 13px;
+  color: #555;
+}
+
+.hero-prints-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.hero-prints-grid img {
+  width: 100%;
+  height: 62px;
+  object-fit: cover;
+  border: 1px solid var(--preto);
+  cursor: pointer;
+}
+
+.hero-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0,0,0,0.15);
+}
+
+.hero-precos {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.desconto-badge {
+  background: #2e7d32;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 6px 8px;
+}
+
+.preco-riscado {
+  display: block;
+  font-size: 11px;
+  text-decoration: line-through;
+  color: #555;
+}
+
+.preco-final {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .hero-box { grid-template-columns: 1fr; }
+  .hero-capa-wrap img { height: 220px; }
+}
+
+
+.cabecalho-pagina { margin-bottom: 22px; }
+
+.cabecalho-pagina h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 34px;
+  text-transform: uppercase;
+}
+
+.secao-vitrine h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 28px;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.resumo-pedido h3,
+.box-login-dev h2,
+.coluna-form-dev h3,
+.coluna-lista-dev h3 {
+  font-family: var(--fonte-titulo);
+  font-size: 26px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.secao-avaliacoes h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 26px;
+  margin-bottom: 15px;
+}
+
+
+
+.cartao-jogo {
+  border: 1px solid var(--preto);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.nome-jogo {
+  font-family: var(--fonte-titulo);
+  font-size: 22px;
+  padding: 12px 15px 4px;
+}
+
+.resumo-jogo {
+  font-size: 13px;
+  color: #444444;
+  padding: 0 15px 12px;
+  flex: 1;
+}
+
+.valor-jogo {
+  font-weight: bold;
+  font-size: 18px;
+  padding: 0 15px 12px;
+}
+
+.botoes-compra {
+  display: flex;
+  gap: 8px;
+  padding: 12px 15px 15px;
+  border-top: 1px solid #eee;
+  flex-wrap: wrap;
+}
+
+.botoes-compra .botao-comprar,
+.botoes-compra .botao-carrinho {
+  flex: 1;
+  padding: 8px 10px;
+}
+
+.item-carrinho,
+.dev-item,
+.item-jogo-dev {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid var(--preto);
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.item-carrinho img {
+  width: 115px;
+  height: 68px;
+  object-fit: cover;
+}
+
+.mini-capa-dev,
+.dev-thumb {
+  width: 95px;
+  height: 58px;
+  object-fit: cover;
+  border: 1px solid var(--preto);
+}
+
+.lista-dev {
+  max-height: 620px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+
+.item-carrinho-info,
+.info-jogo-dev {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.item-carrinho-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.item-carrinho-meta,
+.info-jogo-dev span,
+.texto-empresa {
+  font-size: 12px;
+  color: #555;
+}
+
+.acoes-item-dev {
+  display: flex;
+  gap: 6px;
+}
+
+.card-avaliacao {
+  background: #fff;
+  border: 1px solid var(--preto);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.topo-avaliacao {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+
+
+.resumo-pedido,
+.box-login-dev,
+.coluna-form-dev {
+  background: var(--creme-escuro);
+  border: 1px solid var(--preto);
+  padding: 22px;
+  height: fit-content;
+}
+
+.box-vazio {
+  border: 1px solid var(--preto);
+  background: #fff;
+  padding: 30px;
+  text-align: center;
+}
+
+.box-vazio p { margin-bottom: 15px; }
+
+.area-preview-capa {
+  border: 1px dashed var(--preto);
+  padding: 15px;
+  text-align: center;
+  background: var(--creme);
+  margin-bottom: 15px;
+}
+
+.area-preview-capa img {
+  max-height: 150px;
+  margin: 0 auto;
+}
+
+.aviso-erro {
+  color: var(--vermelho);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.aviso-sucesso {
+  color: #2e7d32;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+
+
+.galeria-jogo {
+  position: relative;
+  border-bottom: 1px solid var(--preto);
+}
+
+.faixa-imagens img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  display: none;
+}
+
+
+.faixa-imagens img.ativo { display: block; }
+
+.barra-navegacao-jogo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.galeria-destaque img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border: 1px solid var(--preto);
+  margin-bottom: 10px;
+}
+
+
+.faixa-miniaturas {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.faixa-miniaturas img {
+  width: 85px;
+  height: 52px;
+  object-fit: cover;
+  border: 1px solid var(--preto);
+  cursor: pointer;
+}
+
+.meta-topo-jogo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.badge-categoria {
+  background: var(--creme-escuro);
+  border: 1px solid var(--preto);
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.coluna-informacoes h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 36px;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.texto-empresa { margin-bottom: 15px; }
+
+.coluna-informacoes .resumo-jogo {
+  padding: 0;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.coluna-informacoes .valor-jogo {
+  padding: 0;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.coluna-informacoes .botoes-compra { padding: 15px 0 0; }
+
+.secao-avaliacoes {
+  border-top: 1px solid var(--preto);
+  padding-top: 25px;
+}
+
+.linha-resumo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.linha-resumo.total {
+  border-top: 1px solid rgba(0,0,0,0.2);
+  padding-top: 10px;
+  margin-top: 10px;
+  font-size: 18px;
+}
+
+.formas-pagamento {
+  margin: 18px 0;
+  font-size: 13px;
+}
+
+.formas-pagamento p {
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.formas-pagamento label {
+  display: block;
+  margin-bottom: 5px;
+  cursor: pointer;
+}
+
+.acoes-resumo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .grade-jogos,
+  .grade-carrinho,
+  .painel-principal-jogo,
+  .grade-painel-dev {
+    grid-template-columns: 1fr;
+  }
+
+  .item-carrinho {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .item-carrinho img {
+    width: 100%;
+    height: 140px;
+  }
+}
+
+
+.nome-jogo a:hover {
+  color: var(--vermelho);
+  text-decoration: underline;
+}
+
+#hero-capa,
+.faixa-imagens img {
+  transition: opacity 0.25s ease;
+}
+
+.img-trocando {
+  opacity: 0.25;
+}
+
+.hero-prints-grid img {
+  transition: 0.2s;
+}
+
+.hero-prints-grid img:hover {
+  transform: scale(1.04);
+  opacity: 0.9;
+}
+
+.cartao-jogo,
+.item-carrinho,
+.dev-item,
+.resumo-pedido,
+.box-login-dev,
+.coluna-form-dev {
+  border: 1px solid #ccc;
+}
+
+.cartao-jogo {
+  transition: 0.2s;
+}
+
+.cartao-jogo:hover {
+  transform: translateY(-3px);
+  border-color: var(--vermelho);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+.botao-comprar,
+.botao-carrinho {
+  transition: 0.2s;
+}
+
+.dev-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dev-info strong {
+  font-size: 16px;
+}
+
+.dev-info small {
+  font-weight: 700;
+  color: #2e7d32;
+}
+
+.dev-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.hero-seta:hover {
+  color: var(--vermelho);
+}
+
+.hero-seta:active {
+  transform: scale(0.95);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  background-color: var(--creme);
+  border-color: var(--vermelho);
+}
+
+.link-voltar {
+  align-items: center;
+  background: var(--creme-escuro);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: var(--preto);
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: 0.15s;
+}
+
+.link-voltar:hover {
+  background: var(--vermelho);
+  border-color: var(--vermelho);
+  color: #fff;
+}
