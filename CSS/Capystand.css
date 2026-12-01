@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
 :root {
   --vermelho: #b9353e;
   --vermelho-escuro: #6e1e22;
@@ -120,8 +122,7 @@ button { cursor: pointer; }
   transition: 0.2s;
 }
 
-/*estilizaçao especifica que não depende de js*/
-.dev-actions button:first-child:hover,
+.dev-actions button:first-child:hover, /*estilizaçao especifica que não depende de js*/
 .acoes-item-dev button:first-child:hover {
   background: var(--creme-escuro);
   border-color: var(--preto);
@@ -149,15 +150,16 @@ button { cursor: pointer; }
 
 
 .topo-capystand {
-  background: var(--vermelho-escuro);
+  background: #2e0c0d;
   color: var(--creme);
-  border-bottom: 2px solid var(--creme-escuro);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
-  padding: 15px 20px;
+  border-bottom: 2px solid var(--vermelho);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  padding: 10px 15px;
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 99;
 }
+
 
 .area-topo {
   display: flex;
@@ -195,7 +197,7 @@ button { cursor: pointer; }
 }
 
 .rodape-capystand {
-  background: var(--vermelho-escuro);
+  background: #2e0c0d;
   color: var(--creme);
   padding: 22px 20px;
   text-align: center;
@@ -883,4 +885,37 @@ textarea:focus {
   background: var(--vermelho);
   border-color: var(--vermelho);
   color: #fff;
+}
+
+.marca-capystand {
+  display: flex;
+  align-items: center;
+  height: 76px;
+  overflow: hidden;
+}
+
+.logo-img {
+  height: 195px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+}
+
+.navegacao-principal a:hover,
+.navegacao-principal a.ativo {
+  color: #fff;
+}
+
+.barra-busca-capystand input {
+  background: var(--creme);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.rodape-capystand {
+  margin-top: auto;
 }
