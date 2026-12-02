@@ -366,15 +366,16 @@
           </div>
 
           <div class="grupo-campo">
-            <label for="cad-imagem">Imagem de capa (obrigatória para jogo novo)</label>
-            <input type="file" id="cad-imagem" accept="image/*">
+            <label for="cad-imagem">Imagens do jogo (1 obrigatória, até 4 opcionais — a 1ª será a capa)</label>
+            <input type="file" id="cad-imagem" accept="image/*" multiple>
           </div>
 
           <div class="area-preview-capa">
-            <p id="texto-preview-vazio">A pré-visualização da capa aparecerá aqui</p>
+            <p id="texto-preview-vazio">A pré-visualização das imagens aparecerá aqui (máx. 4)</p>
+            <div id="grid-preview-jogos" class="preview-multiplo"></div>
             <img id="img-preview-jogo" src="" alt="Prévia da capa" hidden>
           </div>
-
+          
           <p id="mensagem-sucesso-cadastro" class="aviso-sucesso" hidden></p>
 
           <div class="botoes-compra">

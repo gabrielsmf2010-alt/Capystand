@@ -581,7 +581,36 @@ if (pesqu != null) {
 }
 
 let jogoeditando = null;
+let imagensdev = [];
 const formjgdev = document.getElementById("form-cadastro-jogo");
+
+function atualizarPreviewDev(lista) {
+    let grid = document.getElementById("grid-preview-jogos");
+    let imgUnica = document.getElementById("img-preview-jogo");
+    let textoVazio = document.getElementById("texto-preview-vazio");
+
+    if (!lista || lista.length == 0) {
+        if (grid) grid.innerHTML = "";
+        if (imgUnica) imgUnica.hidden = true;
+        if (textoVazio) textoVazio.hidden = false;
+        return;
+    }
+
+    if (textoVazio) textoVazio.hidden = true;
+
+    if (grid) {
+        grid.innerHTML = "";
+        for (let i = 0; i < lista.length; i++) {
+            let img = document.createElement("img");
+            img.src = lista[i];
+            img.alt = "Imagem " + (i + 1);
+            grid.appendChild(img);
+        }
+    } else if (imgUnica) {
+        imgUnica.src = lista[0];
+        imgUnica.hidden = false;
+    }
+}
 
 function renderizarListaDev() {
     let lista = document.getElementById("lista-jogos-cadastrados");
@@ -628,9 +657,12 @@ function editarJogoDev(id) {
             document.getElementById("cad-preco").value = jogoeditando.preco;
             document.getElementById("cad-desconto").value = jogoeditando.desconto;
             document.getElementById("cad-imagem").value = "";
-            document.getElementById("img-preview-jogo").src = jogoeditando.capa;
-            document.getElementById("img-preview-jogo").hidden = false;
-            document.getElementById("texto-preview-vazio").hidden = true;
+
+            imagensdev = jogoeditando.screenshots && jogoeditando.screenshots.length > 0
+                ? jogoeditando.screenshots.slice(0, 4)
+                : [jogoeditando.capa];
+            atualizarPreviewDev(imagensdev);
+
             document.getElementById("titulo-formulario-dev").textContent = "Editar Jogo";
             document.getElementById("btn-publicar-jogo").textContent = "Salvar alterações";
             document.getElementById("btn-cancelar-edicao").hidden = false;
@@ -641,11 +673,11 @@ function editarJogoDev(id) {
 
 function limparEdicaoDev() {
     jogoeditando = null;
+    imagensdev = [];
     document.getElementById("titulo-formulario-dev").textContent = "Cadastrar Novo Título";
     document.getElementById("btn-publicar-jogo").textContent = "Publicar Jogo na Loja";
     document.getElementById("btn-cancelar-edicao").hidden = true;
-    document.getElementById("img-preview-jogo").hidden = true;
-    document.getElementById("texto-preview-vazio").hidden = false;
+    atualizarPreviewDev([]);
 }
 
 function removerJogoDev(id) {
@@ -666,59 +698,54 @@ function removerJogoDev(id) {
 formjgdev.addEventListener("submit", function(evento) {
     evento.preventDefault();
 
-    let arquivo = document.getElementById("cad-imagem").files[0];
-    if (jogoeditando == null && arquivo == null) {
-        alert("Escolha a imagem de capa do jogo.");
+    if (jogoeditando == null && imagensdev.length == 0) {
+        alert("Escolha pelo menos a imagem de capa do jogo.");
         return;
     }
 
-    function salvarJogo(capa) {
-        if (jogoeditando == null) {
-            let novoid = 1;
-            for (let i = 0; i < catalogo.length; i++) {
-                if (catalogo[i].id >= novoid) {
-                    novoid = catalogo[i].id + 1;
-                }
-            }
-            catalogo.push({
-                id: novoid,
-                nome: document.getElementById("cad-nome").value,
-                empresa: document.getElementById("cad-empresa").value,
-                descricao: document.getElementById("cad-descricao").value,
-                categoria: document.getElementById("cad-categoria").value,
-                preco: Number(document.getElementById("cad-preco").value),
-                desconto: Number(document.getElementById("cad-desconto").value),
-                capa: capa,
-                screenshots: [capa, capa, capa, capa]
-            });
-        } else {
-            jogoeditando.nome = document.getElementById("cad-nome").value;
-            jogoeditando.empresa = document.getElementById("cad-empresa").value;
-            jogoeditando.descricao = document.getElementById("cad-descricao").value;
-            jogoeditando.categoria = document.getElementById("cad-categoria").value;
-            jogoeditando.preco = Number(document.getElementById("cad-preco").value);
-            jogoeditando.desconto = Number(document.getElementById("cad-desconto").value);
-            if (capa != jogoeditando.capa) {
-                jogoeditando.capa = capa;
-                jogoeditando.screenshots[0] = capa;
+    let listaFinal = imagensdev.length > 0 ? imagensdev : jogoeditando.screenshots;
+    let capaPrincipal = listaFinal[0];
+    let screenshotsFinais = [
+        listaFinal[0],
+        listaFinal[1] || listaFinal[0],
+        listaFinal[2] || listaFinal[0],
+        listaFinal[3] || listaFinal[0]
+    ];
+
+    if (jogoeditando == null) {
+        let novoid = 1;
+        for (let i = 0; i < catalogo.length; i++) {
+            if (catalogo[i].id >= novoid) {
+                novoid = catalogo[i].id + 1;
             }
         }
-
-        formjgdev.reset();
-        limparEdicaoDev();
-        renderizarloja();
-        renderizarListaDev();
-    }
-
-    if (arquivo == null) {
-        salvarJogo(jogoeditando.capa);
+        catalogo.push({
+            id: novoid,
+            nome: document.getElementById("cad-nome").value,
+            empresa: document.getElementById("cad-empresa").value,
+            descricao: document.getElementById("cad-descricao").value,
+            categoria: document.getElementById("cad-categoria").value,
+            preco: Number(document.getElementById("cad-preco").value),
+            desconto: Number(document.getElementById("cad-desconto").value),
+            capa: capaPrincipal,
+            screenshots: screenshotsFinais
+        });
     } else {
-        let leitor = new FileReader();
-        leitor.onload = function() {
-            salvarJogo(leitor.result);
-        };
-        leitor.readAsDataURL(arquivo);
+        jogoeditando.nome = document.getElementById("cad-nome").value;
+        jogoeditando.empresa = document.getElementById("cad-empresa").value;
+        jogoeditando.descricao = document.getElementById("cad-descricao").value;
+        jogoeditando.categoria = document.getElementById("cad-categoria").value;
+        jogoeditando.preco = Number(document.getElementById("cad-preco").value);
+        jogoeditando.desconto = Number(document.getElementById("cad-desconto").value);
+        jogoeditando.capa = capaPrincipal;
+        jogoeditando.screenshots = screenshotsFinais;
     }
+
+    formjgdev.reset();
+    limparEdicaoDev();
+    renderizarloja();
+    renderizarListaDev();
+    atualizarHero();
 });
 
 formjgdev.addEventListener("reset", function() {
@@ -726,25 +753,36 @@ formjgdev.addEventListener("reset", function() {
 });
 
 document.getElementById("cad-imagem").addEventListener("change", function() {
-    let arquivo = this.files[0];
-    if (arquivo == null) {
+    let arquivos = this.files;
+    if (!arquivos || arquivos.length == 0) {
         return;
     }
 
-    let leitor = new FileReader();
-    leitor.onload = function() {
-        document.getElementById("img-preview-jogo").src = leitor.result;
-        document.getElementById("img-preview-jogo").hidden = false;
-        document.getElementById("texto-preview-vazio").hidden = true;
-    };
-    leitor.readAsDataURL(arquivo);
+    let limite = arquivos.length > 4 ? 4 : arquivos.length;
+    if (arquivos.length > 4) {
+        alert("Você selecionou mais de 4 imagens. Apenas as 4 primeiras serão usadas.");
+    }
+
+    imagensdev = [];
+    let lidas = 0;
+
+    for (let i = 0; i < limite; i++) {
+        let leitor = new FileReader();
+        leitor.onload = function() {
+            imagensdev[i] = leitor.result;
+            lidas++;
+            if (lidas == limite) {
+                atualizarPreviewDev(imagensdev);
+            }
+        };
+        leitor.readAsDataURL(arquivos[i]);
+    }
 });
 
 document.getElementById("btn-cancelar-edicao").addEventListener("click", function() {
     formjgdev.reset();
     limparEdicaoDev();
 });
-
 
 
 

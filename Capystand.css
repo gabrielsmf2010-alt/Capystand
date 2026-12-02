@@ -919,3 +919,16 @@ body {
 .rodape-capystand {
   margin-top: auto;
 }
+
+.preview-multiplo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.preview-multiplo img {
+  width: 100%;
+  height: 85px;
+  object-fit: cover;
+  border: 1px solid #ccc;
+}
