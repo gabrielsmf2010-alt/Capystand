@@ -35,7 +35,7 @@ const btncarloj = document.getElementById("voltar-jogo-loja");
 const explj = document.getElementById("explorar-loja");
 
 const jogos = [
-    {
+  {
     id: 1,
     nome: "God of War",
     empresa: "Santa Monica Studio",
@@ -43,7 +43,7 @@ const jogos = [
     preco: 199.90,
     desconto: 30,
     capa: "img/god-of-war.jpg",
-    screenshots: ["img/god-of-war.jpg", "img/god-of-war-2.jpg", "img/god-of-war-3.jpg"],
+    screenshots: ["img/god-of-war.jpg", "img/god-of-war-2.jpg", "img/god-of-war-3.jpg", "img/god-of-war-4.jpg"],
     descricao: "Acompanhe Kratos e Atreus em uma jornada épica pelos reinos da mitologia nórdica."
   },
   {
@@ -54,7 +54,7 @@ const jogos = [
     preco: 299.90,
     desconto: 50,
     capa: "img/rdr2.jpg",
-    screenshots: ["img/rdr2.jpg", "img/rdr2-2.jpg", "img/rdr2-3.jpg"],
+    screenshots: ["img/rdr2.jpg", "img/rdr2-2.jpg", "img/rdr2-3.jpg", "img/rdr2-4.jpg"],
     descricao: "Viva a história de Arthur Morgan e a gangue Van der Linde no coração do velho oeste."
   },
   {
@@ -65,7 +65,7 @@ const jogos = [
     preco: 229.90,
     desconto: 0,
     capa: "img/eldenring.jpg",
-    screenshots: ["img/eldenring.jpg", "img/eldenring-2.jpg", "img/eldenring-3.jpg"],
+    screenshots: ["img/eldenring.jpg", "img/eldenring-2.jpg", "img/eldenring-3.jpg", "img/eldenring-4.jpg"],
     descricao: "Explore as Terras Intermédias, enfrente semideuses e torne-se o novo Lorde Prístino."
   },
   {
@@ -76,7 +76,7 @@ const jogos = [
     preco: 149.00,
     desconto: 40,
     capa: "img/doom.jpg",
-    screenshots: ["img/doom.jpg", "img/doom-2.jpg", "img/doom-3.jpg"],
+    screenshots: ["img/doom.jpg", "img/doom-2.jpg", "img/doom-3.jpg", "img/doom-4.jpg"],
     descricao: "Assuma o papel do Doom Slayer em combates frenéticos em primeira pessoa."
   },
   {
@@ -87,7 +87,7 @@ const jogos = [
     preco: 169.00,
     desconto: 0,
     capa: "img/re4.jpg",
-    screenshots: ["img/re4.jpg", "img/re4-2.jpg", "img/re4-3.jpg"],
+    screenshots: ["img/re4.jpg", "img/re4-2.jpg", "img/re4-3.jpg", "img/re4-4.jpg"],
     descricao: "Sobreviva a um vilarejo isolado na Europa na pele de Leon S. Kennedy."
   },
   {
@@ -98,7 +98,7 @@ const jogos = [
     preco: 73.99,
     desconto: 25,
     capa: "img/hades.jpg",
-    screenshots: ["img/hades.jpg", "img/hades-2.jpg", "img/hades-3.jpg"],
+    screenshots: ["img/hades.jpg", "img/hades-2.jpg", "img/hades-3.jpg", "img/hades-4.jpg"],
     descricao: "Desafie o deus dos mortos e lute para escapar do Submundo neste roguelike premiado."
   },
   {
@@ -109,7 +109,7 @@ const jogos = [
     preco: 299.00,
     desconto: 0,
     capa: "img/eafc25.jpg",
-    screenshots: ["img/eafc25.jpg", "img/eafc25-2.jpg", "img/eafc25-3.jpg"],
+    screenshots: ["img/eafc25.jpg", "img/eafc25-2.jpg", "img/eafc25-3.jpg", "img/eafc25-4.jpg"],
     descricao: "Entre em campo com os maiores clubes, ligas e estrelas do futebol mundial."
   },
   {
@@ -120,7 +120,7 @@ const jogos = [
     preco: 99.99,
     desconto: 20,
     capa: "img/aoe4.jpg",
-    screenshots: ["img/aoe4.jpg", "img/aoe4-2.jpg", "img/aoe4-3.jpg"],
+    screenshots: ["img/aoe4.jpg", "img/aoe4-2.jpg", "img/aoe4-3.jpg", "img/aoe4-4.jpg"],
     descricao: "Comande civilizações históricas em batalhas épicas de estratégia em tempo real."
   },
   {
@@ -131,7 +131,7 @@ const jogos = [
     preco: 249.00,
     desconto: 0,
     capa: "img/forza5.jpg",
-    screenshots: ["img/forza5.jpg", "img/forza5-2.jpg", "img/forza5-3.jpg"],
+    screenshots: ["img/forza5.jpg", "img/forza5-2.jpg", "img/forza5-3.jpg", "img/forza5-4.jpg"],
     descricao: "Acelere centenas dos melhores carros do mundo pelas paisagens do México."
   },
   {
@@ -142,10 +142,132 @@ const jogos = [
     preco: 149.00,
     desconto: 0,
     capa: "img/minecraft.jpg",
-    screenshots: ["img/minecraft.jpg", "img/minecraft-2.jpg", "img/minecraft-3.jpg"],
+    screenshots: ["img/minecraft.jpg", "img/minecraft-2.jpg", "img/minecraft-3.jpg", "img/minecraft-4.jpg"],
     descricao: "Explore mundos infinitos e construa desde simples casas até grandiosos castelos."
+  },
+  {
+    id: 11,
+    nome: "Hollow Knight",
+    empresa: "Team Cherry",
+    categoria: "AVENTURA",
+    preco: 46.99,
+    desconto: 50,
+    capa: "img/hollow-knight.jpg",
+    screenshots: ["img/hollow-knight.jpg", "img/hollow-knight-2.jpg", "img/hollow-knight-3.jpg", "img/hollow-knight-4.jpg"],
+    descricao: "Desça até as profundezas de Hallownest, um reino esquecido de insetos e heróis."
+  },
+  {
+    id: 12,
+    nome: "Hollow Knight: Silksong",
+    empresa: "Team Cherry",
+    categoria: "AÇÃO",
+    preco: 89.90,
+    desconto: 0,
+    capa: "img/silksong.jpg",
+    screenshots: ["img/silksong.jpg", "img/silksong-2.jpg", "img/silksong-3.jpg", "img/silksong-4.jpg"],
+    descricao: "Jogue como Hornet e ascenda até o pico de um reino assombrado governado pela seda e pela música."
+  },
+  {
+    id: 13,
+    nome: "Devil May Cry 5",
+    empresa: "Capcom",
+    categoria: "AÇÃO",
+    preco: 99.90,
+    desconto: 50,
+    capa: "img/dmc5.jpg",
+    screenshots: ["img/dmc5.jpg", "img/dmc5-2.jpg", "img/dmc5-3.jpg", "img/dmc5-4.jpg"],
+    descricao: "Execute combos estilosos e frenéticos contra uma invasão demoníaca."
+  },
+  {
+    id: 14,
+    nome: "The Witcher 3: Wild Hunt",
+    empresa: "CD Projekt Red",
+    categoria: "RPG",
+    preco: 129.99,
+    desconto: 60,
+    capa: "img/witcher3.jpg",
+    screenshots: ["img/witcher3.jpg", "img/witcher3-2.jpg", "img/witcher3-3.jpg", "img/witcher3-4.jpg"],
+    descricao: "Cace monstros como Geralt de Rívia em um continente devastado pela guerra."
+  },
+  {
+    id: 15,
+    nome: "Counter-Strike 2",
+    empresa: "Valve",
+    categoria: "FPS",
+    preco: 0,
+    desconto: 0,
+    capa: "img/cs2.jpg",
+    screenshots: ["img/cs2.jpg", "img/cs2-2.jpg", "img/cs2-3.jpg", "img/cs2-4.jpg"],
+    descricao: "Partidas táticas competitivas em equipe com precisão e trabalho coordenado."
+  },
+  {
+    id: 16,
+    nome: "Silent Hill 2 Remake",
+    empresa: "Bloober Team",
+    categoria: "TERROR",
+    preco: 249.90,
+    desconto: 20,
+    capa: "img/sh2.jpg",
+    screenshots: ["img/sh2.jpg", "img/sh2-2.jpg", "img/sh2-3.jpg", "img/sh2-4.jpg"],
+    descricao: "Enfrente criaturas perturbadoras nas ruas enevoadas de Silent Hill."
+  },
+  {
+    id: 17,
+    nome: "Dead Cells",
+    empresa: "Motion Twin",
+    categoria: "ROGUELIKE",
+    preco: 47.49,
+    desconto: 40,
+    capa: "img/deadcells.jpg",
+    screenshots: ["img/deadcells.jpg", "img/deadcells-2.jpg", "img/deadcells-3.jpg", "img/deadcells-4.jpg"],
+    descricao: "Explore um castelo em constante mudança em combates rápidos e desafiadores."
+  },
+  {
+    id: 18,
+    nome: "NBA 2K27",
+    empresa: "Visual Concepts",
+    categoria: "ESPORTES",
+    preco: 299.90,
+    desconto: 35,
+    capa: "img/nba2k27.jpg",
+    screenshots: ["img/nba2k27.jpg", "img/nba2k27-2.jpg", "img/nba2k27-3.jpg", "img/nba2k27-4.jpg"],
+    descricao: "Domine as quadras com realismo total e modos de carreira completos."
+  },
+  {
+    id: 19,
+    nome: "Civilization VI",
+    empresa: "Firaxis Games",
+    categoria: "ESTRATÉGIA",
+    preco: 129.00,
+    desconto: 70,
+    capa: "img/civ6.jpg",
+    screenshots: ["img/civ6.jpg", "img/civ6-2.jpg", "img/civ6-3.jpg", "img/civ6-4.jpg"],
+    descricao: "Construa um império capaz de resistir ao teste do tempo, da idade da pedra à era espacial."
+  },
+  {
+    id: 20,
+    nome: "Gran Turismo 7",
+    empresa: "Polyphony Digital",
+    categoria: "CORRIDA",
+    preco: 249.90,
+    desconto: 25,
+    capa: "img/gt7.jpg",
+    screenshots: ["img/gt7.jpg", "img/gt7-2.jpg", "img/gt7-3.jpg", "img/gt7-4.jpg"],
+    descricao: "Colecione, ajuste e pilote centenas de carros lendários nos circuitos mais famosos do mundo."
+  },
+  {
+    id: 21,
+    nome: "Terraria",
+    empresa: "Re-Logic",
+    categoria: "SANDBOX",
+    preco: 19.99,
+    desconto: 50,
+    capa: "img/terraria.jpg",
+    screenshots: ["img/terraria.jpg", "img/terraria-2.jpg", "img/terraria-3.jpg", "img/terraria-4.jpg"],
+    descricao: "Cave, lute, explore e construa em um mundo repleto de chefes e segredos."
   }
 ];
+
 
 
 let catalogo = jogos;
@@ -567,7 +689,7 @@ formjgdev.addEventListener("submit", function(evento) {
                 preco: Number(document.getElementById("cad-preco").value),
                 desconto: Number(document.getElementById("cad-desconto").value),
                 capa: capa,
-                screenshots: [capa, capa, capa]
+                screenshots: [capa, capa, capa, capa]
             });
         } else {
             jogoeditando.nome = document.getElementById("cad-nome").value;
@@ -645,6 +767,25 @@ function criarjogocard(jogo) {
             '<button type="button" class="botao-carrinho">Adicionar ao carrinho</button>' +
         '</div>';
 
+        let imgCard = cartao.querySelector(".faixa-imagens img");
+    let listaImgs = jogo.screenshots && jogo.screenshots.length > 0 ? jogo.screenshots : [jogo.capa];
+    let indiceImg = 0;
+    let intervaloCard = null;
+
+    cartao.addEventListener("mouseenter", function() {
+        if (listaImgs.length <= 1) return;
+        intervaloCard = setInterval(function() {
+            indiceImg = (indiceImg + 1) % listaImgs.length;
+            trocarImagem(imgCard, listaImgs[indiceImg]);
+        }, 1200);
+    });
+
+    cartao.addEventListener("mouseleave", function() {
+        clearInterval(intervaloCard);
+        indiceImg = 0;
+        trocarImagem(imgCard, listaImgs[0]);
+    });
+
     let linksjogo = cartao.querySelectorAll(".galeria-jogo a, .nome-jogo a");
     for (let i = 0; i < linksjogo.length; i++) {
         linksjogo[i].addEventListener("click", function(evento) {
@@ -711,7 +852,7 @@ function verjogo(idjogo) {
         : "R$ " + precofinal.toFixed(2);
 
     let imagens = jogoescolhido.screenshots;
-    for (let i = 1; i <= 3; i++) {
+    for (let i = 1; i <= 4; i++) {
         let miniatura = document.getElementById("thumb-" + i);
         miniatura.src = imagens[i - 1];
         miniatura.alt = "Imagem " + i + " de " + jogoescolhido.nome;
