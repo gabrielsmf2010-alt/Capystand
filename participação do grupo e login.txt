@@ -1,0 +1,12 @@
+Gabriel: Ajudou bem e auxiliou no js, também foi o lider do grupo
+Danillo: ajudou muito bem e fez todo o javascript e organizou o html, trabalhou rapidamente e com eficiência
+Lucas Filipi: ajudou muito bem e fez todo o css, alem de atuar como lider ativo do grupo juntamente com Gabriel
+Johnathan: fez o html e ajudou mesmo com imprevistos
+
+Login ADM:
+Nome:Moises
+Senha:ADM123
+
+Login comum:
+Email:aluno.escola@email.com.br
+Senha:Aluno123

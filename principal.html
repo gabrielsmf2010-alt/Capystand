@@ -29,7 +29,7 @@
         <a href="#" id="pglog">Login</a>
         <a href="#" id="pglja">Loja</a>
         <a href="#" id="pgbbl">Biblioteca</a>
-        <a href="#" id="pgcar">Carrinho</a>
+        <a href="#" id="pgcar">Carrinho (<span id="qtd-carrinho">0</span>)</a>
         <a href="#" id="pgldv">Login Dev</a>
       </nav>
     </div>
@@ -196,7 +196,7 @@
 
         <div class="acoes-resumo">
           <button type="submit" id="btn-entraru" class="botao-comprar">Entrar na conta</button>
-          <a href="#" id="link-voltar" class="botao-carrinho">Voltar a Loja</a>
+          <a href="#" id="voltar-login-loja" class="botao-carrinho">Voltar a Loja</a>
         </div>
       </form>
     </section>
@@ -212,7 +212,7 @@
 
         <main class="corpo-detalhe-jogo">
     <div class="barra-navegacao-jogo">
-      <a href="#" id="link-voltar" class="link-voltar">← Voltar para a Loja</a>
+      <a href="#" id="voltar-jogo-loja" class="link-voltar">← Voltar para a Loja</a>
     </div>
 
     <section class="painel-principal-jogo">
@@ -262,15 +262,7 @@
         <button type="submit" class="botao-comprar">Publicar Avaliação</button>
       </form>
 
-      <div id="lista-avaliacoes" class="lista-comentarios">
-        <article class="card-avaliacao">
-          <div class="topo-avaliacao">
-            <strong>CapivaraPro</strong>
-            <span>★★★★★</span>
-          </div>
-          <p>Arte incrível e jogabilidade muito fluida!</p>
-        </article>
-      </div>
+      <div id="lista-avaliacoes" class="lista-comentarios"></div>
     </section>
   </main>
 

@@ -1,37 +1,37 @@
 logado = false;
 aluno = false;
 
-//filtros
-let categoriaFiltro = "todos";
-let textoBusca = "";
+let categoriafiltro = "todos";
+let textobusca = "";
 
 const filtocat = document.getElementById("filtro-categoria"); 
 const pesqu = document.getElementById("pesquisa-jogos"); 
 const btnvoloja = document.getElementById("btn-voltar-loja");
 const btndelogu = document.getElementById("btn-entraru");
-const btnvolt = document.getElementById("link-voltar");
+const btnvolt = document.getElementById("voltar-jogo-loja");
+const btnvoltlogin = document.getElementById("voltar-login-loja");
 const btncarr = document.getElementById("voltar-carrinho");
 const btnconti = document.getElementById("continuar-comprando");
 
 
-//botoes da barra de cima pra aperta
 const btnlogo = document.getElementById("pglogo");
 const btnlog = document.getElementById("pglog");
 const btnlja = document.getElementById("pglja");
 const btnbbl = document.getElementById("pgbbl");
 const btncar = document.getElementById("pgcar");
 const btnldv = document.getElementById("pgldv");
+const btnaltsenha = document.getElementById("btn-alternar-senha");
+const senhadev = document.getElementById("dev-senha");
 
 
-//secoes do site
-const secaoLoja = document.getElementById("Loja-inicial");
-const secaoBiblioteca = document.getElementById("biblioteca");
-const secaoCarrinho = document.getElementById("carrinho");
-const secaoLoginDev = document.getElementById("login-de-dev");
+const secaoloja = document.getElementById("Loja-inicial");
+const secaobiblioteca = document.getElementById("biblioteca");
+const secaocarrinho = document.getElementById("carrinho");
+const secaologindev = document.getElementById("login-de-dev");
 const secaologin = document.getElementById("login-normal");
 const secaojogo = document.getElementById("pagina-do-jogo");
 const secaodev = document.getElementById("area-do-dev");
-const btncarloj = document.getElementById("link-voltar");
+const btncarloj = document.getElementById("voltar-jogo-loja");
 const explj = document.getElementById("explorar-loja");
 
 const jogos = [
@@ -154,72 +154,73 @@ let biblioteca = [];
 
 irloja();
 
-if (btnlogo) btnlogo.addEventListener("click", irloja);
-if (btnlog) btnlog.addEventListener("click", irlogin);
-if (btnlja) btnlja.addEventListener("click", irloja);
-if (btnbbl) btnbbl.addEventListener("click", vcpodeirprabbl);
-if (btncar) btncar.addEventListener("click", ircarrinho);
-if (btnldv) btnldv.addEventListener("click", irloginDev);
-if (btnvolt) btnvolt.addEventListener("click", irloja);
-if (btncarr) btncarr.addEventListener("click", irloja);
-if (btnconti) btnconti.addEventListener("click", irloja);
+btnlogo.addEventListener("click", irloja);
+btnlog.addEventListener("click", irlogin);
+btnlja.addEventListener("click", irloja);
+btnbbl.addEventListener("click", vcpodeirprabbl);
+btncar.addEventListener("click", ircarrinho);
+btnldv.addEventListener("click", irloginDev);
+btnvolt.addEventListener("click", irloja);
+btnvoltlogin.addEventListener("click", irloja);
+btncarr.addEventListener("click", irloja);
+btnconti.addEventListener("click", irloja);
 
 
 function irloja() {
-    secaoLoja.style.display = "block";
-    secaoBiblioteca.style.display = "none";
-    secaoCarrinho.style.display = "none";
-    secaoLoginDev.style.display = "none";
+    secaoloja.style.display = "block";
+    secaobiblioteca.style.display = "none";
+    secaocarrinho.style.display = "none";
+    secaologindev.style.display = "none";
     secaologin.style.display = "none";
     secaojogo.style.display = "none";
     secaodev.style.display = "none";
 }   
 
 function irlogin() {
-    secaoLoja.style.display = "none";
-    secaoBiblioteca.style.display = "none";
-    secaoCarrinho.style.display = "none";
-    secaoLoginDev.style.display = "none";
+    secaoloja.style.display = "none";
+    secaobiblioteca.style.display = "none";
+    secaocarrinho.style.display = "none";
+    secaologindev.style.display = "none";
     secaologin.style.display = "block";
     secaojogo.style.display = "none";
     secaodev.style.display = "none";
 }   
 
 function irbiblioteca() {
-    secaoLoja.style.display = "none";
-    secaoBiblioteca.style.display = "block";
-    secaoCarrinho.style.display = "none";
-    secaoLoginDev.style.display = "none";
+    secaoloja.style.display = "none";
+    secaobiblioteca.style.display = "block";
+    secaocarrinho.style.display = "none";
+    secaologindev.style.display = "none";
     secaologin.style.display = "none";
     secaojogo.style.display = "none";
     secaodev.style.display = "none";
 }   
 
 function ircarrinho() {
-    secaoLoja.style.display = "none";
-    secaoBiblioteca.style.display = "none";
-    secaoCarrinho.style.display = "block";
-    secaoLoginDev.style.display = "none";
+    secaoloja.style.display = "none";
+    secaobiblioteca.style.display = "none";
+    secaocarrinho.style.display = "block";
+    secaologindev.style.display = "none";
     secaologin.style.display = "none";
     secaojogo.style.display = "none";
     secaodev.style.display = "none";
 }
 
 function irloginDev() {
-    secaoLoja.style.display = "none";
-    secaoBiblioteca.style.display = "none";
-    secaoCarrinho.style.display = "none";
-    secaoLoginDev.style.display = "block";
+    secaoloja.style.display = "none";
+    secaobiblioteca.style.display = "none";
+    secaocarrinho.style.display = "none";
+    secaologindev.style.display = "block";
     secaologin.style.display = "none";
     secaojogo.style.display = "none";
     secaodev.style.display = "none";
 }
 
 function irareaDev() {
-    secaoLoja.style.display = "none";
-    secaoBiblioteca.style.display = "none";
-    secaoCarrinho.style.display = "none";
-    secaoLoginDev.style.display = "none";
+    secaoloja.style.display = "none";
+    secaobiblioteca.style.display = "none";
+    secaocarrinho.style.display = "none";
+    secaologindev.style.display = "none";
     secaologin.style.display = "none";
     secaojogo.style.display = "none";
     secaodev.style.display = "block";
@@ -234,7 +235,6 @@ function vcpodeirprabbl() {
         }
     }
 
-//parte de login normar e deve
 if (btnldv) {
     btnldv.addEventListener("click", talogado);
 }
@@ -282,20 +282,25 @@ function logardev() {
     const email = document.getElementById("dev-usuario");
     const senha = document.getElementById("dev-senha");
 
-    if (email.value == "moises" &&
-        senha.value == "adm1234") {
+    if (email.value == "Moises" &&
+        senha.value == "ADM123") {
         irareaDev();  
         email.value = "";
         senha.value = "";
         btnlog.style.display = "none";
         btnldv.textContent = "Moises";
         logado = true;
-        alert("logou fi");
+        alert("Você logou como Desenvolvedor");
     } else {
         alert("Acesso Negado");
         irloginDev();
     }
 }
+
+btnaltsenha.addEventListener("click", function() {
+    senhadev.type = senhadev.type == "password" ? "text" : "password";
+    btnaltsenha.textContent = senhadev.type == "password" ? "Mostrar" : "Ocultar";
+});
 
 btnvoloja.addEventListener("click", irloja);
 
@@ -303,8 +308,8 @@ function logar() {
     const emailu = document.getElementById("user-email");
     const senhau = document.getElementById("user-senha");
 
-    if (emailu.value == "aluno" &&
-        senhau.value == "alu1234") {
+    if (emailu.value == "aluno.escola@email.com.br" &&
+        senhau.value == "Aluno123") {
         irbiblioteca();  
         emailu.value = "";
         senhau.value = "";
@@ -312,7 +317,7 @@ function logar() {
         btnldv.textContent = "Aluno";
         logado = true;
         aluno = true;
-        alert("logou fi");
+        alert("Você logou como Aluno");
     } else {
         alert("Acesso Negado");
         irlogin();
@@ -346,13 +351,13 @@ function bldepreco(jogo) {
             (jogo.preco).toFixed(2) + '</div>';
     }
 
-    let precoFinal = precfinalcalc(jogo);
+    let precofinal = precfinalcalc(jogo);
     return '<div class="valor-jogo promo-linha">' +
         '<span class="desconto-badge">-' + desconto + '%</span>' +
         '<div>' +
             '<small class="preco-riscado">R$ ' +
                 (jogo.preco).toFixed(2) + '</small>' +
-            '<span>R$ ' + precoFinal.toFixed(2) + '</span>' +
+            '<span>R$ ' + precofinal.toFixed(2) + '</span>' +
         '</div>' +
     '</div>';
 }
@@ -361,24 +366,24 @@ function bldepreco(jogo) {
 
 
 function renderizarbiblioteca() {
-    let gradeBiblioteca = document.getElementById("grade-biblioteca");
-    let avisoBibliotecaVazia = document.getElementById("biblioteca-vazia");
+    let gradebiblioteca = document.getElementById("grade-biblioteca");
+    let bblvaz = document.getElementById("biblioteca-vazia");
 
-    if (gradeBiblioteca == null) {
+    if (gradebiblioteca == null) {
         return;
     }
 
-    gradeBiblioteca.innerHTML = "";
+    gradebiblioteca.innerHTML = "";
 
     if (biblioteca.length == 0) {
-        if (avisoBibliotecaVazia != null) {
-            avisoBibliotecaVazia.hidden = false;
+        if (bblvaz != null) {
+            bblvaz.hidden = false;
         }
         return;
     }
 
-    if (avisoBibliotecaVazia != null) {
-        avisoBibliotecaVazia.hidden = true;
+    if (bblvaz != null) {
+        bblvaz.hidden = true;
     }
 
     for (let i = 0; i < biblioteca.length; i++) {
@@ -397,12 +402,12 @@ function renderizarbiblioteca() {
                 '<button type="button" class="botao-comprar botao-jogar">Jogar</button>' +
             '</div>';
 
-        let botaoJogar = cartao.querySelector(".botao-jogar");
-        botaoJogar.addEventListener("click", function() {
+        let botaojogar = cartao.querySelector(".botao-jogar");
+        botaojogar.addEventListener("click", function() {
             alert("Entrando no jogo");
         });
 
-        gradeBiblioteca.appendChild(cartao);
+        gradebiblioteca.appendChild(cartao);
     }
 }
 
@@ -412,49 +417,49 @@ function renderizarloja() {
         return;
     }
 
-    let termo = textoBusca.trim().toLowerCase();
-    let jogosFiltrados = [];
+    let termo = textobusca.trim().toLowerCase();
+    let jogosfiltrados = [];
 
     for (let i = 0; i < catalogo.length; i++) {
         let jogo = catalogo[i];
-        let categoriaCombina = categoriaFiltro == "todos" ||
-            jogo.categoria.toLowerCase() == categoriaFiltro.toLowerCase();
-        let pesquisaCombina = termo == "" ||
+        let categoriacombina = categoriafiltro == "todos" ||
+            jogo.categoria.toLowerCase() == categoriafiltro.toLowerCase();
+        let pesquisacombina = termo == "" ||
             jogo.nome.toLowerCase().includes(termo) ||
             jogo.empresa.toLowerCase().includes(termo);
 
-        if (categoriaCombina && pesquisaCombina) {
-            jogosFiltrados.push(jogo);
+        if (categoriacombina && pesquisacombina) {
+            jogosfiltrados.push(jogo);
         }
     }
 
     contsjogos.innerHTML = "";
     if (semjogosalert != null) {
-        semjogosalert.hidden = jogosFiltrados.length > 0;
+        semjogosalert.hidden = jogosfiltrados.length > 0;
     }
 
-    for (let i = 0; i < jogosFiltrados.length; i++) {
-        let cartao = criarjogocard(jogosFiltrados[i]);
+    for (let i = 0; i < jogosfiltrados.length; i++) {
+        let cartao = criarjogocard(jogosfiltrados[i]);
         contsjogos.appendChild(cartao);
     }
 }
 
 if (filtocat != null) {
     filtocat.addEventListener("change", function() {
-        categoriaFiltro = filtocat.value;
+        categoriafiltro = filtocat.value;
         renderizarloja();
     });
 }
 
 if (pesqu != null) {
     pesqu.addEventListener("input", function() {
-        textoBusca = pesqu.value;
+        textobusca = pesqu.value;
         renderizarloja();
     });
 }
 
-let jogoEditando = null;
-const formularioJogoDev = document.getElementById("form-cadastro-jogo");
+let jogoeditando = null;
+const formjgdev = document.getElementById("form-cadastro-jogo");
 
 function renderizarListaDev() {
     let lista = document.getElementById("lista-jogos-cadastrados");
@@ -472,6 +477,7 @@ function renderizarListaDev() {
                 '<strong>' + jogo.nome + '</strong>' +
                 '<span>' + jogo.categoria + ' - R$ ' +
                     precfinalcalc(jogo).toFixed(2) + '</span>' +
+                '<span>Desconto: ' + Number(jogo.desconto) + '%</span>' +
                 '<span>' + jogo.empresa + '</span>' +
             '</div>' +
             '<div class="acoes-item-dev">' +
@@ -492,15 +498,15 @@ function renderizarListaDev() {
 function editarJogoDev(id) {
     for (let i = 0; i < catalogo.length; i++) {
         if (catalogo[i].id == id) {
-            jogoEditando = catalogo[i];
-            document.getElementById("cad-nome").value = jogoEditando.nome;
-            document.getElementById("cad-empresa").value = jogoEditando.empresa;
-            document.getElementById("cad-descricao").value = jogoEditando.descricao;
-            document.getElementById("cad-categoria").value = jogoEditando.categoria;
-            document.getElementById("cad-preco").value = jogoEditando.preco;
-            document.getElementById("cad-desconto").value = jogoEditando.desconto;
+            jogoeditando = catalogo[i];
+            document.getElementById("cad-nome").value = jogoeditando.nome;
+            document.getElementById("cad-empresa").value = jogoeditando.empresa;
+            document.getElementById("cad-descricao").value = jogoeditando.descricao;
+            document.getElementById("cad-categoria").value = jogoeditando.categoria;
+            document.getElementById("cad-preco").value = jogoeditando.preco;
+            document.getElementById("cad-desconto").value = jogoeditando.desconto;
             document.getElementById("cad-imagem").value = "";
-            document.getElementById("img-preview-jogo").src = jogoEditando.capa;
+            document.getElementById("img-preview-jogo").src = jogoeditando.capa;
             document.getElementById("img-preview-jogo").hidden = false;
             document.getElementById("texto-preview-vazio").hidden = true;
             document.getElementById("titulo-formulario-dev").textContent = "Editar Jogo";
@@ -512,7 +518,7 @@ function editarJogoDev(id) {
 }
 
 function limparEdicaoDev() {
-    jogoEditando = null;
+    jogoeditando = null;
     document.getElementById("titulo-formulario-dev").textContent = "Cadastrar Novo Título";
     document.getElementById("btn-publicar-jogo").textContent = "Publicar Jogo na Loja";
     document.getElementById("btn-cancelar-edicao").hidden = true;
@@ -523,8 +529,8 @@ function limparEdicaoDev() {
 function removerJogoDev(id) {
     for (let i = 0; i < catalogo.length; i++) {
         if (catalogo[i].id == id) {
-            if (catalogo[i] == jogoEditando) {
-                formularioJogoDev.reset();
+            if (catalogo[i] == jogoeditando) {
+                formjgdev.reset();
                 limparEdicaoDev();
             }
             catalogo.splice(i, 1);
@@ -535,25 +541,25 @@ function removerJogoDev(id) {
     }
 }
 
-formularioJogoDev.addEventListener("submit", function(evento) {
+formjgdev.addEventListener("submit", function(evento) {
     evento.preventDefault();
 
     let arquivo = document.getElementById("cad-imagem").files[0];
-    if (jogoEditando == null && arquivo == null) {
+    if (jogoeditando == null && arquivo == null) {
         alert("Escolha a imagem de capa do jogo.");
         return;
     }
 
     function salvarJogo(capa) {
-        if (jogoEditando == null) {
-            let novoId = 1;
+        if (jogoeditando == null) {
+            let novoid = 1;
             for (let i = 0; i < catalogo.length; i++) {
-                if (catalogo[i].id >= novoId) {
-                    novoId = catalogo[i].id + 1;
+                if (catalogo[i].id >= novoid) {
+                    novoid = catalogo[i].id + 1;
                 }
             }
             catalogo.push({
-                id: novoId,
+                id: novoid,
                 nome: document.getElementById("cad-nome").value,
                 empresa: document.getElementById("cad-empresa").value,
                 descricao: document.getElementById("cad-descricao").value,
@@ -564,26 +570,26 @@ formularioJogoDev.addEventListener("submit", function(evento) {
                 screenshots: [capa, capa, capa]
             });
         } else {
-            jogoEditando.nome = document.getElementById("cad-nome").value;
-            jogoEditando.empresa = document.getElementById("cad-empresa").value;
-            jogoEditando.descricao = document.getElementById("cad-descricao").value;
-            jogoEditando.categoria = document.getElementById("cad-categoria").value;
-            jogoEditando.preco = Number(document.getElementById("cad-preco").value);
-            jogoEditando.desconto = Number(document.getElementById("cad-desconto").value);
-            if (capa != jogoEditando.capa) {
-                jogoEditando.capa = capa;
-                jogoEditando.screenshots[0] = capa;
+            jogoeditando.nome = document.getElementById("cad-nome").value;
+            jogoeditando.empresa = document.getElementById("cad-empresa").value;
+            jogoeditando.descricao = document.getElementById("cad-descricao").value;
+            jogoeditando.categoria = document.getElementById("cad-categoria").value;
+            jogoeditando.preco = Number(document.getElementById("cad-preco").value);
+            jogoeditando.desconto = Number(document.getElementById("cad-desconto").value);
+            if (capa != jogoeditando.capa) {
+                jogoeditando.capa = capa;
+                jogoeditando.screenshots[0] = capa;
             }
         }
 
-        formularioJogoDev.reset();
+        formjgdev.reset();
         limparEdicaoDev();
         renderizarloja();
         renderizarListaDev();
     }
 
     if (arquivo == null) {
-        salvarJogo(jogoEditando.capa);
+        salvarJogo(jogoeditando.capa);
     } else {
         let leitor = new FileReader();
         leitor.onload = function() {
@@ -593,7 +599,7 @@ formularioJogoDev.addEventListener("submit", function(evento) {
     }
 });
 
-formularioJogoDev.addEventListener("reset", function() {
+formjgdev.addEventListener("reset", function() {
     setTimeout(limparEdicaoDev, 0);
 });
 
@@ -613,7 +619,7 @@ document.getElementById("cad-imagem").addEventListener("change", function() {
 });
 
 document.getElementById("btn-cancelar-edicao").addEventListener("click", function() {
-    formularioJogoDev.reset();
+    formjgdev.reset();
     limparEdicaoDev();
 });
 
@@ -639,34 +645,34 @@ function criarjogocard(jogo) {
             '<button type="button" class="botao-carrinho">Adicionar ao carrinho</button>' +
         '</div>';
 
-    let linksJogo = cartao.querySelectorAll(".galeria-jogo a, .nome-jogo a");
-    for (let i = 0; i < linksJogo.length; i++) {
-        linksJogo[i].addEventListener("click", function(evento) {
+    let linksjogo = cartao.querySelectorAll(".galeria-jogo a, .nome-jogo a");
+    for (let i = 0; i < linksjogo.length; i++) {
+        linksjogo[i].addEventListener("click", function(evento) {
             evento.preventDefault();
             verjogo(jogo.id);
         });
     }
 
-    let botaoComprar = cartao.querySelector(".botao-comprar");
-    let botaoAdicionar = cartao.querySelector(".botao-carrinho");
+    let botaocomprar = cartao.querySelector(".botao-comprar");
+    let botaoadicionar = cartao.querySelector(".botao-carrinho");
 
-    botaoComprar.addEventListener("click", function() {
+    botaocomprar.addEventListener("click", function() {
         addjogocar(jogo.id);
         if (logado) {
             ircarrinho();
         }
     });
 
-    botaoAdicionar.addEventListener("click", function() {
-        let foiAdicionado = addjogocar(jogo.id);
+    botaoadicionar.addEventListener("click", function() {
+        let foiadicionado = addjogocar(jogo.id);
         if (!logado) {
             return;
         }
 
-        if (foiAdicionado) {
-            botaoAdicionar.textContent = "Adicionado";
+        if (foiadicionado) {
+            botaoadicionar.textContent = "Adicionado";
         } else {
-            botaoAdicionar.textContent = "Ja esta no carrinho";
+            botaoadicionar.textContent = "Ja esta no carrinho";
         }
     });
 
@@ -675,12 +681,12 @@ function criarjogocard(jogo) {
 
 
 
-function verjogo(idJogo) {
-    let jogoEscolhido = null;
+function verjogo(idjogo) {
+    let jogoescolhido = null;
 
     for (let i = 0; i < catalogo.length; i++) {
-        if (catalogo[i].id == idJogo) {
-            jogoEscolhido = catalogo[i];
+        if (catalogo[i].id == idjogo) {
+            jogoescolhido = catalogo[i];
             break;
         }
     }
@@ -692,54 +698,54 @@ function verjogo(idJogo) {
     let categoria = document.getElementById("tag-categoria-jogo");
     let preco = document.getElementById("preco-jogo");
 
-    imgbanjogo.src = jogoEscolhido.capa;
-    imgbanjogo.alt = "Capa de " + jogoEscolhido.nome;
-    titulo.textContent = jogoEscolhido.nome;
-    empresa.textContent = jogoEscolhido.empresa;
-    descricao.textContent = jogoEscolhido.descricao;
-    categoria.textContent = jogoEscolhido.categoria;
+    imgbanjogo.src = jogoescolhido.capa;
+    imgbanjogo.alt = "Capa de " + jogoescolhido.nome;
+    titulo.textContent = jogoescolhido.nome;
+    empresa.textContent = jogoescolhido.empresa;
+    descricao.textContent = jogoescolhido.descricao;
+    categoria.textContent = jogoescolhido.categoria;
 
-    let precoFinal = precfinalcalc(jogoEscolhido);
-    preco.textContent = Number(jogoEscolhido.desconto) > 0
-        ? "R$ " + precoFinal.toFixed(2) + " (-" + jogoEscolhido.desconto + "%)"
-        : "R$ " + precoFinal.toFixed(2);
+    let precofinal = precfinalcalc(jogoescolhido);
+    preco.textContent = Number(jogoescolhido.desconto) > 0
+        ? "R$ " + precofinal.toFixed(2) + " (-" + jogoescolhido.desconto + "%)"
+        : "R$ " + precofinal.toFixed(2);
 
-    let imagens = jogoEscolhido.screenshots;
+    let imagens = jogoescolhido.screenshots;
     for (let i = 1; i <= 3; i++) {
         let miniatura = document.getElementById("thumb-" + i);
         miniatura.src = imagens[i - 1];
-        miniatura.alt = "Imagem " + i + " de " + jogoEscolhido.nome;
+        miniatura.alt = "Imagem " + i + " de " + jogoescolhido.nome;
         miniatura.hidden = false;
         miniatura.onclick = function() {
         imgbanjogo.src = miniatura.src;
         };
     }
 
-    secaoLoja.style.display = "none";
-    secaoBiblioteca.style.display = "none";
-    secaoCarrinho.style.display = "none";
-    secaoLoginDev.style.display = "none";
+    secaoloja.style.display = "none";
+    secaobiblioteca.style.display = "none";
+    secaocarrinho.style.display = "none";
+    secaologindev.style.display = "none";
     secaologin.style.display = "none";
     secaojogo.style.display = "block";
     secaodev.style.display = "none";
 
-    let botaoComprar = document.getElementById("btn-comprar-agora");
-    let botaoAdicionar = document.getElementById("btn-add-carrinho");
+    let botaocomprar = document.getElementById("btn-comprar-agora");
+    let botaoadicionar = document.getElementById("btn-add-carrinho");
 
-    botaoComprar.onclick = function() {
-        addjogocar(jogoEscolhido.id);
+    botaocomprar.onclick = function() {
+        addjogocar(jogoescolhido.id);
         if (logado) {
             ircarrinho();
         }
     };
 
-    botaoAdicionar.onclick = function() {
-        let foiAdicionado = addjogocar(jogoEscolhido.id);
+    botaoadicionar.onclick = function() {
+        let foiadicionado = addjogocar(jogoescolhido.id);
         if (!logado) {
             return;
         }
 
-        botaoAdicionar.textContent = foiAdicionado
+        botaoadicionar.textContent = foiadicionado
             ? "Adicionado"
             : "Ja esta no carrinho";
     };
@@ -748,77 +754,82 @@ function verjogo(idJogo) {
 
 
 
-function addjogocar(idJogo) {
+function addjogocar(idjogo) {
     if (!logado) {
         alert("Faça login antes de adicionar jogos ao carrinho.");
         irlogin();
         return false;
     }
 
-    let jogoEscolhido = null;
+    let jogoescolhido = null;
 
     for (let i = 0; i < catalogo.length; i++) {
-        if (catalogo[i].id == idJogo) {
-            jogoEscolhido = catalogo[i];
+        if (catalogo[i].id == idjogo) {
+            jogoescolhido = catalogo[i];
             break;
         }
     }
 
-    if (jogoEscolhido == null) {
+    if (jogoescolhido == null) {
         return false;
     }
 
     for (let i = 0; i < carrinho.length; i++) {
-        if (carrinho[i].id == idJogo) {
+        if (carrinho[i].id == idjogo) {
             return false;
         }
     }
 
-    let jogoNoCarrinho = {
-        id: jogoEscolhido.id,
-        nome: jogoEscolhido.nome,
-        empresa: jogoEscolhido.empresa,
-        categoria: jogoEscolhido.categoria,
-        preco: precfinalcalc(jogoEscolhido),
-        desconto: jogoEscolhido.desconto,
-        capa: jogoEscolhido.capa,
-        screenshots: jogoEscolhido.screenshots,
-        descricao: jogoEscolhido.descricao
+    let jogonocarrinho = {
+        id: jogoescolhido.id,
+        nome: jogoescolhido.nome,
+        empresa: jogoescolhido.empresa,
+        categoria: jogoescolhido.categoria,
+        preco: precfinalcalc(jogoescolhido),
+        desconto: jogoescolhido.desconto,
+        capa: jogoescolhido.capa,
+        screenshots: jogoescolhido.screenshots,
+        descricao: jogoescolhido.descricao
     };
 
-    carrinho.push(jogoNoCarrinho);
+    carrinho.push(jogonocarrinho);
     renderizarcarrinho();
     return true;
 }
 
 function renderizarcarrinho() {
-    let listaCarrinho = document.getElementById("lista-carrinho");
-    let avisoCarrinhoVazio = document.getElementById("carrinho-vazio");
-    let campoSubtotal = document.getElementById("subtotal-carrinho");
-    let campoTotal = document.getElementById("total-carrinho");
+    let qtdcarrinho = document.getElementById("qtd-carrinho");
+    let listacarrinho = document.getElementById("lista-carrinho");
+    let carrvaz = document.getElementById("carrinho-vazio");
+    let camposubtotal = document.getElementById("subtotal-carrinho");
+    let campototal = document.getElementById("total-carrinho");
 
-    if (listaCarrinho == null) {
+    if (qtdcarrinho != null) {
+        qtdcarrinho.textContent = carrinho.length;
+    }
+
+    if (listacarrinho == null) {
         return;
     }
 
-    listaCarrinho.innerHTML = "";
+    listacarrinho.innerHTML = "";
     let soma = 0;
 
     if (carrinho.length == 0) {
-        if (avisoCarrinhoVazio != null) {
-            avisoCarrinhoVazio.hidden = false;
+        if (carrvaz != null) {
+            carrvaz.hidden = false;
         }
-        if (campoSubtotal != null) {
-            campoSubtotal.textContent = 0;
+        if (camposubtotal != null) {
+            camposubtotal.textContent = 0;
         }
-        if (campoTotal != null) {
-            campoTotal.textContent = 0;
+        if (campototal != null) {
+            campototal.textContent = 0;
         }
         return;
     }
 
-    if (avisoCarrinhoVazio != null) {
-        avisoCarrinhoVazio.hidden = true;
+    if (carrvaz != null) {
+        carrvaz.hidden = true;
     }
 
     for (let i = 0; i < carrinho.length; i++) {
@@ -838,26 +849,26 @@ function renderizarcarrinho() {
                 '<button type="button" class="btn-link-remover">Remover</button>' +
             '</div>';
 
-        let botaoRemover = item.querySelector(".btn-link-remover");
-        let idJogo = jogo.id;
-        botaoRemover.addEventListener("click", function() {
-            removerDoCarrinho(idJogo);
+        let botaoremover = item.querySelector(".btn-link-remover");
+        let idjogo = jogo.id;
+        botaoremover.addEventListener("click", function() {
+            removerDoCarrinho(idjogo);
         });
 
-        listaCarrinho.appendChild(item);
+        listacarrinho.appendChild(item);
     }
 
-    if (campoSubtotal != null) {
-        campoSubtotal.textContent = soma.toFixed(2);
+    if (camposubtotal != null) {
+        camposubtotal.textContent = soma.toFixed(2);
     }
-    if (campoTotal != null) {
-        campoTotal.textContent = soma.toFixed(2);
+    if (campototal != null) {
+        campototal.textContent = soma.toFixed(2);
     }
 }
 
-function removerDoCarrinho(idJogo) {
+function removerDoCarrinho(idjogo) {
     for (let i = 0; i < carrinho.length; i++) {
-        if (carrinho[i].id == idJogo) {
+        if (carrinho[i].id == idjogo) {
             carrinho.splice(i, 1);
             break;
         }
@@ -871,21 +882,21 @@ function finalizarcompra() {
         return;
     }
 
-    let jogosAdicionados = 0;
+    let jgadd = 0;
 
     for (let i = 0; i < carrinho.length; i++) {
-        let jaEstaNaBiblioteca = false;
+        let jnbbl = false;
 
         for (let j = 0; j < biblioteca.length; j++) {
             if (biblioteca[j].id == carrinho[i].id) {
-                jaEstaNaBiblioteca = true;
+                jnbbl = true;
                 break;
             }
         }
 
-        if (!jaEstaNaBiblioteca) {
+        if (!jnbbl) {
             biblioteca.push(carrinho[i]);
-            jogosAdicionados++;
+            jgadd++;
         }
     }
 
@@ -894,33 +905,33 @@ function finalizarcompra() {
     renderizarbiblioteca();
     irbiblioteca();
 
-    if (jogosAdicionados > 0) {
+    if (jgadd > 0) {
         alert("Compra finalizada! Os jogos foram adicionados a sua biblioteca.");
     } else {
         alert("Esses jogos ja estavam na sua biblioteca.");
     }
 }
 
-let botaoFinalizarCompra = document.getElementById("btn-finalizar");
-if (botaoFinalizarCompra != null) {
-    botaoFinalizarCompra.addEventListener("click", finalizarcompra);
+let btnfincom = document.getElementById("btn-finalizar");
+if (btnfincom != null) {
+    btnfincom.addEventListener("click", finalizarcompra);
 }
 
-let botaoLimparCarrinho = document.getElementById("btn-limpar");
-if (botaoLimparCarrinho != null) {
-    botaoLimparCarrinho.addEventListener("click", function() {
+let btnlimcar = document.getElementById("btn-limpar");
+if (btnlimcar != null) {
+    btnlimcar.addEventListener("click", function() {
         carrinho = [];
         renderizarcarrinho();
     });
 }
 
 function pesquisarJogo() {
-    textoBusca = pesqu.value;
+    textobusca = pesqu.value;
     renderizarLoja();
 } 
 
 function mudarCategoria() {
-    categoriaFiltro = filtocat.value;
+    categoriafiltro = filtocat.value;
     renderizarLoja();
 }
 
@@ -931,152 +942,87 @@ renderizarListaDev();
 
 
 
+let slidehero = 0;
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*
-
-let slideHero = 0;
-
-
-const botaoHeroAnterior = document.getElementById("hero-prev");
-const botaoHeroProximo = document.getElementById("hero-next");
-const botaoComprarHero = document.getElementById("hero-btn-comprar");
-
-
-
+const btnanthero = document.getElementById("hero-prev");
+const btnproxhero = document.getElementById("hero-next");
+const btncomphero = document.getElementById("hero-btn-comprar");
+const linkcapahero = document.getElementById("hero-link-capa");
 
 // Troca uma imagem com um pequeno efeito.
-function trocarImagem(imagem, novoEndereco) {
-    if (imagem == null || imagem.getAttribute("src") == novoEndereco) {
+function trocarImagem(imagem, novoendereco) {
+    if (imagem == null || imagem.getAttribute("src") == novoendereco) {
         return;
     }
 
     imagem.classList.add("img-trocando");
     setTimeout(function() {
-        imagem.src = novoEndereco;
+        imagem.src = novoendereco;
         imagem.classList.remove("img-trocando");
     }, 150);
 }
 
-
-
-    // Adicionar ao carrinho mantem o usuario na loja.
-    botaoAdicionar.addEventListener("click", function() {
-        let foiAdicionado = adicionarItemCarrinho(jogo.id);
-        if (!logado) {
-            return;
-        }
-
-        if (foiAdicionado) {
-            botaoAdicionar.textContent = "Adicionado";
-        } else {
-            botaoAdicionar.textContent = "Ja esta no carrinho";
-        }
-    });
-
-    return cartao;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // Atualiza os dados do jogo em destaque no topo.
 function atualizarHero() {
-    let jogosEmPromocao = [];
+    let jogospromo = [];
 
     for (let i = 0; i < catalogo.length; i++) {
         if (Number(catalogo[i].desconto) > 0) {
-            jogosEmPromocao.push(catalogo[i]);
+            jogospromo.push(catalogo[i]);
         }
     }
 
-    let jogosDestaque = [];
-    if (jogosEmPromocao.length > 0) {
-        jogosDestaque = jogosEmPromocao;
+    let jogosdestaque = [];
+    if (jogospromo.length > 0) {
+        jogosdestaque = jogospromo;
     } else {
         for (let i = 0; i < catalogo.length && i < 5; i++) {
-            jogosDestaque.push(catalogo[i]);
+            jogosdestaque.push(catalogo[i]);
         }
     }
 
-    if (jogosDestaque.length == 0) {
+    if (jogosdestaque.length == 0) {
         return;
     }
 
-    if (slideHero >= jogosDestaque.length) {
-        slideHero = 0;
+    if (slidehero >= jogosdestaque.length) {
+        slidehero = 0;
     }
-    if (slideHero < 0) {
-        slideHero = jogosDestaque.length - 1;
+    if (slidehero < 0) {
+        slidehero = jogosdestaque.length - 1;
     }
 
-    let jogo = jogosDestaque[slideHero];
+    let jogo = jogosdestaque[slidehero];
     let capa = document.getElementById("hero-capa");
-    let caixaMiniaturas = document.getElementById("hero-prints");
-    let linkCapa = document.getElementById("hero-link-capa");
+    let caixaminiaturas = document.getElementById("hero-prints");
     let titulo = document.getElementById("hero-titulo");
     let empresa = document.getElementById("hero-empresa");
-    let precoNovo = document.getElementById("hero-preco-novo");
-    let precoAntigo = document.getElementById("hero-preco-antigo");
-    let etiquetaDesconto = document.getElementById("hero-badge");
+    let preconovo = document.getElementById("hero-preco-novo");
+    let precoantigo = document.getElementById("hero-preco-antigo");
+    let etiqdesc = document.getElementById("hero-badge");
 
-    if (capa == null || caixaMiniaturas == null) {
+    if (capa == null || caixaminiaturas == null || linkcapahero == null) {
         return;
     }
 
     trocarImagem(capa, jogo.capa);
     capa.alt = jogo.nome;
-    linkCapa.href = "JOGO.HTML?id=" + jogo.id;
+    linkcapahero.href = "#?id=" + jogo.id;
+    linkcapahero.dataset.jogoId = jogo.id;
     titulo.textContent = jogo.nome;
     empresa.textContent = jogo.empresa + " - " + jogo.categoria;
-    precoNovo.textContent = formatarMoeda(calcularPrecoFinal(jogo));
+    preconovo.textContent = "R$ " + precfinalcalc(jogo).toFixed(2);
 
     let desconto = Number(jogo.desconto);
     if (desconto > 0) {
-        etiquetaDesconto.hidden = false;
-        etiquetaDesconto.textContent = "-" + desconto + "%";
-        precoAntigo.hidden = false;
-        precoAntigo.textContent = formatarMoeda(jogo.preco);
+        etiqdesc.hidden = false;
+        etiqdesc.textContent = "-" + desconto + "%";
+        precoantigo.hidden = false;
+        precoantigo.textContent = "R$ " + Number(jogo.preco).toFixed(2);
     } else {
-        etiquetaDesconto.hidden = true;
-        precoAntigo.hidden = true;
+        etiqdesc.hidden = true;
+        precoantigo.hidden = true;
     }
 
     let imagens = jogo.screenshots;
@@ -1084,12 +1030,12 @@ function atualizarHero() {
         imagens = [jogo.capa];
     }
 
-    caixaMiniaturas.innerHTML = "";
+    caixaminiaturas.innerHTML = "";
     for (let i = 0; i < imagens.length && i < 4; i++) {
         let miniatura = document.createElement("img");
         miniatura.src = imagens[i];
         miniatura.alt = "Imagem de " + jogo.nome;
-        caixaMiniaturas.appendChild(miniatura);
+        caixaminiaturas.appendChild(miniatura);
 
         miniatura.addEventListener("mouseenter", function() {
             trocarImagem(capa, miniatura.src);
@@ -1099,41 +1045,38 @@ function atualizarHero() {
         });
     }
 
-    botaoComprarHero.onclick = function() {
-        adicionarItemCarrinho(jogo.id);
+    btncomphero.onclick = function() {
+        addjogocar(jogo.id);
         if (logado) {
             ircarrinho();
         }
     };
 }
 
-// Atualiza a loja quando o usuario muda o filtro ou pesquisa.
-
-
-function pesquisarJogo() {
-    textoBusca = campoPesquisa.value;
-    renderizarLoja();
-}
+linkcapahero.addEventListener("click", function(evento) {
+    evento.preventDefault();
+    verjogo(Number(linkcapahero.dataset.jogoId));
+});
 
 function mostrarHeroAnterior() {
-    slideHero = slideHero - 1;
+    slidehero = slidehero - 1;
     atualizarHero();
 }
 
 function mostrarProximoHero() {
-    slideHero = slideHero + 1;
+    slidehero = slidehero + 1;
     atualizarHero();
 }
 
-if (botaoHeroAnterior != null) {
-    botaoHeroAnterior.addEventListener("click", mostrarHeroAnterior);
+if (btnanthero != null) {
+    btnanthero.addEventListener("click", mostrarHeroAnterior);
 }
-if (botaoHeroProximo != null) {
-    botaoHeroProximo.addEventListener("click", mostrarProximoHero);
+if (btnproxhero != null) {
+    btnproxhero.addEventListener("click", mostrarProximoHero);
 }
 
 
 
 atualizarHero();
 
-*/
+
